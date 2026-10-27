@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI JobMatch</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:radial-gradient(circle at top left,#111827,#0b1120 60%);
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,rgba(59,130,246,0.4),transparent 70%);
+    top:-200px;
+    left:-200px;
+    z-index:-1;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    backdrop-filter:blur(10px);
+    background:rgba(10,15,35,0.95);
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    transition:transform 0.3s ease;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-container img{
+    width:40px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#3b82f6;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#cbd5e1;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#3b82f6;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#2563eb,#3b82f6);
+    padding:10px 20px;
+    border-radius:10px;
+    border:none;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(59,130,246,0.5);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px rgba(59,130,246,0.9);
+}
+
+.btn-outline{
+    border:1px solid #3b82f6;
+    background:transparent;
+    padding:10px 20px;
+    border-radius:10px;
+    color:#3b82f6;
+    margin-left:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-outline:hover{
+    background:#3b82f6;
+    color:black;
+}
+
+.hero{
+    padding:160px 8% 120px 8%;
+}
+
+.hero-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    max-width:600px;
+    animation:fadeInUp 1s ease forwards;
+}
+
+.hero-text h1{
+    font-size:48px;
+    line-height:1.2;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#3b82f6,#60a5fa,#93c5fd);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    color:#94a3b8;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.hero-image img{
+    width:380px;
+    animation:float 4s ease-in-out infinite;
+}
+
+.section{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.section h2{
+    font-size:32px;
+    margin-bottom:50px;
+    color:#3b82f6;
+}
+
+.card-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    width:260px;
+    border-radius:20px;
+    transition:all 0.4s ease;
+    border:1px solid rgba(255,255,255,0.08);
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(59,130,246,0.6);
+}
+
+.footer{
+    padding:60px 8%;
+    background:rgba(10,15,35,0.9);
+    text-align:center;
+}
+
+.footer h3{
+    color:#3b82f6;
+    margin-bottom:10px;
+}
+
+.footer p{
+    color:#64748b;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes fadeInUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:900px){
+    .hero-content{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero-image{
+        margin-top:40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo">
+        <div class="logo">AI JobMatch</div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <a href="">Upload</a>
+        <li><a href="signup.html"><button class="btn-primary">Sign Up</button></a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>AI-Powered Resume Screening</h1>
+            <p>Upload your resume and let our AI instantly match the job description.</p>
+            <button class="btn-primary">Upload Resume</button>
+            <button class="btn-outline">Explore Jobs</button>
+        </div>
+        <div class="hero-image">
+            <img src="img1.png" alt="AI Illustration">
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>How It Works</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Upload Resume</h3>
+            <p>Upload your PDF or DOC resume securely.</p>
+        </div>
+        <div class="card">
+            <h3>AI Skill Analysis</h3>
+            <p>Our AI extracts and evaluates your skills.</p>
+        </div>
+        <div class="card">
+            <h3>Smart Matching</h3>
+            <p>Get ranked job matches with percentage score.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <h3>AI JobMatch</h3>
+    <p>AI-powered hiring made simple.</p>
+    <p>© 2026 AI JobMatch. All Rights Reserved.</p>
+</footer>
+
+<script>
+let lastScroll=0;
+const navbar=document.querySelector('.navbar');
+const cards=document.querySelectorAll('.card');
+
+window.addEventListener('scroll',()=>{
+    const currentScroll=window.pageYOffset;
+
+    if(currentScroll>lastScroll){
+        navbar.style.transform="translateY(-100%)";
+    }else{
+        navbar.style.transform="translateY(0)";
+    }
+
+    lastScroll=currentScroll;
+
+    cards.forEach(card=>{
+        const cardTop=card.getBoundingClientRect().top;
+        if(cardTop<window.innerHeight-100){
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
